@@ -1,0 +1,7 @@
+{
+  "dataset": "Archive 2 - New Plant Diseases Dataset",
+  "accuracy": 0.9193,
+  "f1_macro": 0.92,
+  "total_classes": 38,
+  "test_samples": 570
+}

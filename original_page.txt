@@ -1,0 +1,108 @@
+Created At: 2026-10-03T00:15:23+05:30
+Completed At: 2026-10-03T00:15:23+05:30
+File Path: `file:///c:/Users/Roshan/Project/AgriVision%20AI/frontend/src/app/page.tsx`
+Total Lines: 312
+Total Bytes: 14742
+Showing lines 1 to 100
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: 'use client';
+2: 
+3: import React, { useState } from 'react';
+4: import { Navbar } from '@/components/Navbar';
+5: import { LandingHero } from '@/components/LandingHero';
+6: import { Scanner } from '@/components/Scanner';
+7: import { DiagnosticReport } from '@/components/DiagnosticReport';
+8: import { DashboardView } from '@/components/DashboardView';
+9: import { HistoryView } from '@/components/HistoryView';
+10: import { CropFieldsView } from '@/components/CropFieldsView';
+11: import { AgriSenseChatView } from '@/components/AgriSenseChatView';
+12: import { AdminView } from '@/components/AdminView';
+13: import { Language, translations } from '@/lib/i18n';
+14: import { AnalysisReport } from '@/types';
+15: import { getScanDetail } from '@/lib/api';
+16: import { 
+17:   Sprout, ShieldCheck, HeartHandshake, FileText, CheckCircle2, 
+18:   ExternalLink, Zap, X 
+19: } from 'lucide-react';
+20: 
+21: export default function Home() {
+22:   const [currentTab, setCurrentTab] = useState<string>('landing');
+23:   const [language, setLanguage] = useState<Language>('en');
+24:   const [currentReport, setCurrentReport] = useState<AnalysisReport | null>(null);
+25:   const [initialSampleId, setInitialSampleId] = useState<string | null>(null);
+26:   const [assistantInitialPrompt, setAssistantInitialPrompt] = useState<string | undefined>(undefined);
+27:   const [isDemoModalOpen, setIsDemoModalOpen] = useState<boolean>(false);
+28: 
+29:   const t = translations[language];
+30: 
+31:   // Callback when scanner completes
+32:   const handleAnalysisComplete = (report: AnalysisReport) => {
+33:     setCurrentReport(report);
+34:     setCurrentTab('report');
+35:   };
+36: 
+37:   // Callback when user selects a past scan from dashboard or history
+38:   const handleSelectPastScan = async (scanId: number) => {
+39:     try {
+40:       const fullReport = await getScanDetail(scanId);
+41:       setCurrentReport(fullReport);
+42:       setCurrentTab('report');
+43:     } catch (err) {
+44:       console.error("Failed to load scan details", err);
+45:     }
+46:   };
+47: 
+48:   // Callback when user wants to ask the assistant from the report
+49:   const handleAskAssistant = (prompt?: string) => {
+50:     setAssistantInitialPrompt(prompt);
+51:     setCurrentTab('assistant');
+52:   };
+53: 
+54:   // Quick Demo sample click
+55:   const handleTriggerDemoSample = (sampleId: string) => {
+56:     setInitialSampleId(sampleId);
+57:     setIsDemoModalOpen(false);
+58:     setCurrentTab('scanner');
+59:   };
+60: 
+61:   return (
+62:     <div className="min-h-screen bg-[#F8FAF8] flex flex-col font-sans selection:bg-green-100 selection:text-green-900">
+63:       
+64:       {/* Navigation Header */}
+65:       <Navbar
+66:         currentTab={currentTab}
+67:         setCurrentTab={setCurrentTab}
+68:         language={language}
+69:         setLanguage={setLanguage}
+70:         onOpenDemo={() => setIsDemoModalOpen(true)}
+71:       />
+72: 
+73:       {/* Main Content Area */}
+74:       <main className="flex-1">
+75:         {currentTab === 'landing' && (
+76:           <div>
+77:             <LandingHero
+78:               language={language}
+79:               onStartScan={() => setCurrentTab('scanner')}
+80:               onExploreTech={() => setCurrentTab('admin')}
+81:             />
+82: 
+83:             {/* Quick Diagnostic Launcher on Landing Page */}
+84:             <div className="w-full max-w-[1650px] mx-auto px-4 sm:px-6 lg:px-10 py-16">
+85:               <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-8 lg:p-12">
+86:                 <div className="max-w-3xl mb-8">
+87:                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-50 text-green-800 text-xs font-semibold mb-3 border border-green-200">
+88:                     <Sprout className="w-3.5 h-3.5" />
+89:                     <span>Real-Time Foliar Computer Vision</span>
+90:                   </div>
+91:                   <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+92:                     Analyze a Plant Leaf in Under 2 Seconds
+93:                   </h2>
+94:                   <p className="text-slate-600 text-sm mt-2">
+95:                     Experience government-grade digital crop health intelligence. Select an image or choose one of our verified pathological test samples below to run instant inference.
+96:                   </p>
+97:                 </div>
+98: 
+99:                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+100:                   
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
